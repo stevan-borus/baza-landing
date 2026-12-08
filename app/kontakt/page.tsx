@@ -1,7 +1,13 @@
 'use client';
 
 import { ViewTransition } from 'react';
-import { useActionState, useState, useEffect, useRef } from 'react';
+import {
+  startTransition,
+  useActionState,
+  useState,
+  useEffect,
+  useRef,
+} from 'react';
 import { toast } from 'sonner';
 import { CircleAlert } from 'lucide-react';
 import { sendContactEmail, type ContactFormState } from './actions';
@@ -57,7 +63,21 @@ function ContactForm({ onReset }: { onReset: () => void }) {
   return (
     <Form
       id='contact-form'
+      // `action` stays for the pre-hydration fallback. Once hydrated, the
+      // onSubmit below calls preventDefault inside a transition, so React
+      // skips its own dispatch and the form reset that comes with it.
       action={formAction}
+      // Submitting through `action` makes React reset the form after the
+      // action, which empties the RadioGroup's hidden input while Base UI still
+      // shows it checked. Dispatching from onSubmit (which Base UI calls only
+      // once its validation passes) keeps what the visitor entered.
+      onSubmit={event => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        startTransition(() => {
+          formAction(formData);
+        });
+      }}
       className='flex w-full flex-col gap-4'
       errors={errors}
     >

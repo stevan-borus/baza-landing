@@ -82,4 +82,15 @@ describe('sendContactEmail', () => {
 
     expect(state).toEqual({ success: false, error: CONTACT_SEND_ERROR });
   });
+
+  test('returns field errors without sending when validation fails', async () => {
+    const formData = validFormData();
+    formData.set('firstName', '');
+
+    const state = await sendContactEmail(null, formData);
+
+    expect(state.success).toBe(false);
+    expect(state.errors?.firstName).toBeString();
+    expect(send).not.toHaveBeenCalled();
+  });
 });
