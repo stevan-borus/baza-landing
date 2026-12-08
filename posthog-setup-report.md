@@ -10,25 +10,26 @@ The wizard has completed a deep integration of PostHog analytics into the Baza P
 
 ## Events Implemented
 
-| Event Name | Description | File Path |
-|------------|-------------|-----------|
-| `contact_form_submitted` | User successfully submitted the contact form | `app/kontakt/actions.ts` |
-| `contact_form_error` | Contact form submission failed due to validation or server error | `app/kontakt/actions.ts` |
-| `programme_clicked` | User clicked to view details of a specific pilates programme | `components/programme-card.tsx` |
-| `book_trial_clicked` | User clicked the 'Book free trial training' CTA button | `components/programme-cta-buttons.tsx` |
-| `contact_us_clicked` | User clicked the 'Contact us' button for duo/personal training inquiry | `components/programme-cta-buttons.tsx` |
-| `team_member_clicked` | User clicked to view details of a specific team member | `components/team-member-card.tsx` |
-| `faq_expanded` | User expanded an FAQ accordion item to read the answer | `components/faq-accordion.tsx` |
-| `blog_post_clicked` | User clicked to read a specific blog post | `components/blog-post-card.tsx` |
-| `news_article_clicked` | User clicked to read a specific news article | `components/news-article-card.tsx` |
-| `gallery_image_clicked` | User clicked to view a gallery image in full size | `components/gallery-image-card.tsx` |
-| `social_link_clicked` | User clicked on a social media link (Facebook, Instagram, TikTok) | `components/tracked-external-links.tsx` |
-| `map_link_clicked` | User clicked to view the studio location on Google Maps | `components/tracked-external-links.tsx` |
-| `mobile_menu_opened` | User opened the mobile navigation menu | `components/header.tsx` |
+| Event Name               | Description                                                            | File Path                               |
+| ------------------------ | ---------------------------------------------------------------------- | --------------------------------------- |
+| `contact_form_submitted` | User successfully submitted the contact form                           | `app/kontakt/actions.ts`                |
+| `contact_form_error`     | Contact form submission failed due to validation or server error       | `app/kontakt/actions.ts`                |
+| `programme_clicked`      | User clicked to view details of a specific pilates programme           | `components/programme-card.tsx`         |
+| `book_trial_clicked`     | User clicked the 'Book free trial training' CTA button                 | `components/programme-cta-buttons.tsx`  |
+| `contact_us_clicked`     | User clicked the 'Contact us' button for duo/personal training inquiry | `components/programme-cta-buttons.tsx`  |
+| `team_member_clicked`    | User clicked to view details of a specific team member                 | `components/team-member-card.tsx`       |
+| `faq_expanded`           | User expanded an FAQ accordion item to read the answer                 | `components/faq-accordion.tsx`          |
+| `blog_post_clicked`      | User clicked to read a specific blog post                              | `components/blog-post-card.tsx`         |
+| `news_article_clicked`   | User clicked to read a specific news article                           | `components/news-article-card.tsx`      |
+| `gallery_image_clicked`  | User clicked to view a gallery image in full size                      | `components/gallery-image-card.tsx`     |
+| `social_link_clicked`    | User clicked on a social media link (Facebook, Instagram, TikTok)      | `components/tracked-external-links.tsx` |
+| `map_link_clicked`       | User clicked to view the studio location on Google Maps                | `components/tracked-external-links.tsx` |
+| `mobile_menu_opened`     | User opened the mobile navigation menu                                 | `components/header.tsx`                 |
 
 ## Files Created/Modified
 
 ### New Files Created
+
 - `instrumentation-client.ts` - PostHog client-side initialization
 - `lib/posthog-server.ts` - Server-side PostHog client helper
 - `components/programme-card.tsx` - Programme card with click tracking
@@ -41,6 +42,7 @@ The wizard has completed a deep integration of PostHog analytics into the Baza P
 - `components/tracked-external-links.tsx` - Social and map links with tracking
 
 ### Modified Files
+
 - `.env` - Added PostHog environment variables
 - `next.config.ts` - Added reverse proxy rewrites for PostHog
 - `app/kontakt/actions.ts` - Added server-side event tracking
@@ -60,9 +62,11 @@ The wizard has completed a deep integration of PostHog analytics into the Baza P
 We've built some insights and a dashboard for you to keep an eye on user behavior, based on the events we just instrumented:
 
 ### Dashboard
+
 - [Analytics basics](https://eu.posthog.com/project/110652/dashboard/468298) - Main dashboard with all key metrics
 
 ### Insights
+
 - [Contact Form Submissions](https://eu.posthog.com/project/110652/insights/79uvk4fK) - Tracks successful contact form submissions (key conversion metric)
 - [Programme Interest Funnel](https://eu.posthog.com/project/110652/insights/z72WFLVZ) - Tracks user journey from viewing programmes to booking a trial
 - [Social Media Engagement](https://eu.posthog.com/project/110652/insights/A0kSsYwm) - Tracks clicks on social media links by platform
