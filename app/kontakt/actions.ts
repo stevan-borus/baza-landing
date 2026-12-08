@@ -5,6 +5,7 @@ import {
   contactFormDataSchema,
   type ContactFormData,
 } from '@/domain/contact/contact-schema';
+import { CONTACT_SEND_ERROR } from '@/domain/contact/contact-messages';
 import { ContactEmailTemplate } from '@/components/contact-email-template';
 import { getPostHogClient } from '@/lib/posthog-server';
 
@@ -87,7 +88,7 @@ export async function sendContactEmail(
 
       return {
         success: false,
-        error: 'Greška pri slanju e-maila',
+        error: CONTACT_SEND_ERROR,
       };
     }
 
@@ -132,15 +133,9 @@ export async function sendContactEmail(
       },
     });
 
-    if (error instanceof Error) {
-      return {
-        success: false,
-        error: error.message,
-      };
-    }
     return {
       success: false,
-      error: 'Došlo je do greške pri slanju poruke',
+      error: CONTACT_SEND_ERROR,
     };
   }
 }
