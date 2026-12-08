@@ -1,10 +1,18 @@
 'use client';
 
 import { ViewTransition } from 'react';
-import { useActionState, useState, useEffect, useRef } from 'react';
+import {
+  startTransition,
+  useActionState,
+  useState,
+  useEffect,
+  useRef,
+} from 'react';
 import { toast } from 'sonner';
+import { CircleAlert } from 'lucide-react';
 import { sendContactEmail, type ContactFormState } from './actions';
 import { cn } from '@/lib/utils';
+import { studio } from '@/domain/studio/studio';
 import { Form } from '@base-ui/react/form';
 import { Input } from '@base-ui/react/input';
 import { RadioGroup } from '@base-ui/react/radio-group';
@@ -55,7 +63,21 @@ function ContactForm({ onReset }: { onReset: () => void }) {
   return (
     <Form
       id='contact-form'
+      // `action` stays for the pre-hydration fallback. Once hydrated, the
+      // onSubmit below calls preventDefault inside a transition, so React
+      // skips its own dispatch and the form reset that comes with it.
       action={formAction}
+      // Submitting through `action` makes React reset the form after the
+      // action, which empties the RadioGroup's hidden input while Base UI still
+      // shows it checked. Dispatching from onSubmit (which Base UI calls only
+      // once its validation passes) keeps what the visitor entered.
+      onSubmit={event => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        startTransition(() => {
+          formAction(formData);
+        });
+      }}
       className='flex w-full flex-col gap-4'
       errors={errors}
     >
@@ -210,8 +232,25 @@ function ContactForm({ onReset }: { onReset: () => void }) {
 
       {/* Submit error */}
       {state.error && (
-        <div className='bg-destructive/10 border-destructive/20 text-destructive rounded-lg border p-3 text-sm'>
-          {state.error}
+        <div
+          role='alert'
+          className='bg-destructive/10 border-destructive/20 text-destructive flex gap-2 rounded-lg border p-3 text-sm break-words'
+        >
+          <CircleAlert aria-hidden className='mt-0.5 h-4 w-4 shrink-0' />
+          <div className='flex min-w-0 flex-col gap-1'>
+            <p className='font-medium'>{state.error}</p>
+            <p>
+              Možete nas pozvati na{' '}
+              <a href={`tel:${studio.telephone}`} className='underline'>
+                {studio.telephone}
+              </a>{' '}
+              ili pisati na{' '}
+              <a href={`mailto:${studio.email}`} className='underline'>
+                {studio.email}
+              </a>
+              .
+            </p>
+          </div>
         </div>
       )}
 

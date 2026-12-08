@@ -18,7 +18,7 @@ export function getOptimizedImageSrcset(src: string): string {
 
   // Remove leading slash if present
   const cleanSrc = src.startsWith('/') ? src.slice(1) : src;
-  
+
   // Get directory and filename
   const dir = path.dirname(cleanSrc);
   const ext = path.extname(cleanSrc);
@@ -27,8 +27,9 @@ export function getOptimizedImageSrcset(src: string): string {
   // Build srcset entries
   const srcsetEntries = sizes
     .map(size => {
-      const optimizedPath = dir === '.' 
-        ? `/optimized/${baseName}-${size}w.webp`
+      const optimizedPath =
+        dir === '.' ?
+          `/optimized/${baseName}-${size}w.webp`
         : `/optimized/${dir}/${baseName}-${size}w.webp`;
       return `${optimizedPath} ${size}w`;
     })
@@ -53,8 +54,9 @@ export function getOptimizedImageSrc(src: string): string {
   const baseName = path.basename(cleanSrc, ext);
 
   // Use 1920w as default (largest)
-  const optimizedPath = dir === '.'
-    ? `/optimized/${baseName}-1920w.webp`
+  const optimizedPath =
+    dir === '.' ?
+      `/optimized/${baseName}-1920w.webp`
     : `/optimized/${dir}/${baseName}-1920w.webp`;
 
   return optimizedPath;
@@ -73,7 +75,7 @@ export function getOptimizedImageForSize(
 
   // Find closest size
   const closestSize = sizes.reduce((prev, curr) =>
-    Math.abs(curr - targetWidth) < Math.abs(prev - targetWidth) ? curr : prev
+    Math.abs(curr - targetWidth) < Math.abs(prev - targetWidth) ? curr : prev,
   );
 
   const cleanSrc = src.startsWith('/') ? src.slice(1) : src;
@@ -81,10 +83,10 @@ export function getOptimizedImageForSize(
   const ext = path.extname(cleanSrc);
   const baseName = path.basename(cleanSrc, ext);
 
-  const optimizedPath = dir === '.'
-    ? `/optimized/${baseName}-${closestSize}w.webp`
+  const optimizedPath =
+    dir === '.' ?
+      `/optimized/${baseName}-${closestSize}w.webp`
     : `/optimized/${dir}/${baseName}-${closestSize}w.webp`;
 
   return optimizedPath;
 }
-

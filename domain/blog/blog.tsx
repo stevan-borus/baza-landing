@@ -143,10 +143,7 @@ const blogPosts: BlogPost[] = [
           <span>
             Grupni paketi reformer pilatesa u Bazi prate taj ritam:{' '}
             {reformerSchedule
-              .map(
-                item =>
-                  `${item.frequency} sa ${item.terms} termina`,
-              )
+              .map(item => `${item.frequency} sa ${item.terms} termina`)
               .join(' ili ')}
             .
           </span>

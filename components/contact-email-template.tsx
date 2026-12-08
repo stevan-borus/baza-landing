@@ -57,9 +57,10 @@ export function ContactEmailTemplate({
   contactMethod,
 }: ContactEmailTemplateProps) {
   return (
-    <Html>
-      <Head>
-        <style>{`
+    <Tailwind>
+      <Html>
+        <Head>
+          <style>{`
           @media (prefers-color-scheme: dark) {
             .email-body {
               background-color: ${colors.dark.background} !important;
@@ -91,8 +92,7 @@ export function ContactEmailTemplate({
             }
           }
         `}</style>
-      </Head>
-      <Tailwind>
+        </Head>
         <Body
           className='email-body font-sans'
           style={{ backgroundColor: colors.light.background }}
@@ -227,7 +227,7 @@ export function ContactEmailTemplate({
             </Section>
           </Container>
         </Body>
-      </Tailwind>
-    </Html>
+      </Html>
+    </Tailwind>
   );
 }
