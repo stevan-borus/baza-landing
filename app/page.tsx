@@ -10,7 +10,7 @@ import Link from 'next/link';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Reformer pilates Novi Sad | Baza Pilates studio' },
+  title: { absolute: 'Pilates Novi Sad | Baza – reformer pilates studio' },
   description:
     'Reformer pilates u Novom Sadu, Futoška 33: Reformer, Energy, Golden age, StrongHer, StrongHer 50+ i Prenatal, uz fizioterapeute i besplatan probni trening.',
   alternates: {

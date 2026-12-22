@@ -174,9 +174,9 @@ const programmeUrls = sitemapUrls.filter(url =>
 );
 
 describe('home page', () => {
-  test('targets reformer pilates in Novi Sad in its title', () => {
+  test('leads its title with "Pilates Novi Sad" and keeps reformer pilates', () => {
     expect(titleOf(headOf(htmlPathFor(baseUrl)))).toBe(
-      'Reformer pilates Novi Sad | Baza Pilates studio',
+      'Pilates Novi Sad | Baza – reformer pilates studio',
     );
   });
 
